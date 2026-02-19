@@ -1,0 +1,45 @@
+[project]
+name = "rag-lab-iap"
+version = "0.1.0"
+description = "RAG Lab - Master's degree practical session on Retrieval Augmented Generation"
+readme = "README.md"
+authors = [
+    { name = "Marcos Ventosa", email = "marcosventodsa@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "chromadb==1.4.0",
+    "openai==2.14.0",
+    "langfuse==3.11.2",
+    "rank-bm25==0.2.2",
+    "pypdf==6.5.0",
+    "arxiv==2.3.1",
+    "rich==14.2.0",
+    "pydantic==2.12.5",
+    "pydantic-settings==2.12.0",
+    "numpy==2.4.0",
+    "tqdm==4.67.1",
+    "tenacity==9.0.0",
+    "streamlit>=1.40.0",
+    "plotly>=5.0.0",
+    "scikit-learn>=1.8.0",
+    "epub>=0.5.2",
+    "beautifulsoup4>=4.14.3",
+    "ebooklib>=0.20",
+]
+
+[project.scripts]
+chromadb-viewer = "src.cli.chromadb_viewer:run"
+download-arxiv = "src.cli.download_arxiv:main"
+ingest = "src.cli.ingest:main"
+qa = "src.cli.qa:main"
+retrieval = "src.cli.retrieval:main"
+evaluate = "src.cli.evaluate:main"
+create-eval-dataset = "src.cli.create_eval_dataset:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
